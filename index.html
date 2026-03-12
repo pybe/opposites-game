@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Flip Game — Think in Opposites</title>
+  <meta name="description" content="How fast can you think in opposites? A fun word game with multiple modes.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔄</text></svg>">
+</head>
+<body>
+
+  <!-- ═══ Title Screen ═══ -->
+  <div id="title-screen" class="screen">
+    <div class="title-container">
+      <h1 class="game-title">The Flip Game</h1>
+      <p class="game-subtitle">How fast can you think in opposites?</p>
+
+      <div class="mode-grid">
+        <button id="btn-simple" class="mode-btn">
+          <span class="mode-icon">↕️</span>
+          <span class="mode-name">Simple</span>
+          <span class="mode-desc">Direct opposites. Hot → Cold.</span>
+        </button>
+
+        <button id="btn-double" class="mode-btn">
+          <span class="mode-icon">🔀</span>
+          <span class="mode-name">Double Flip</span>
+          <span class="mode-desc">Opposite of the synonym. Think laterally.</span>
+        </button>
+
+        <button id="btn-category" class="mode-btn">
+          <span class="mode-icon">🏷️</span>
+          <span class="mode-name">Category Flip</span>
+          <span class="mode-desc">Conceptual opposite in a given category.</span>
+        </button>
+
+        <button id="btn-solo" class="mode-btn">
+          <span class="mode-icon">⏱️</span>
+          <span class="mode-name">Solo 60s</span>
+          <span class="mode-desc">60 seconds. All modes. Go fast.</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Game Screen ═══ -->
+  <div id="game-screen" class="screen">
+
+    <div class="game-header">
+      <span id="current-mode" class="mode-label">Simple</span>
+      <span id="round-counter">Round 1/10</span>
+      <div class="score-display">
+        Score: <span id="score-value" class="score-value">0</span>
+      </div>
+    </div>
+
+    <!-- Solo global timer -->
+    <div id="solo-timer" class="solo-timer">
+      <div class="solo-timer-header">
+        <span class="solo-timer-label">Time Remaining</span>
+        <span id="solo-timer-text" class="solo-timer-text">60s</span>
+      </div>
+      <div class="solo-timer-track">
+        <div id="solo-timer-bar" class="solo-timer-bar"></div>
+      </div>
+    </div>
+
+    <!-- Per-round timer -->
+    <div class="timer-container">
+      <span id="timer-text" class="timer-text">5s</span>
+      <div id="timer-bar" class="timer-bar"></div>
+    </div>
+
+    <div id="game-card" class="game-card">
+      <div id="mode-badge" class="mode-badge"></div>
+      <div id="game-category" class="game-category"></div>
+      <div id="game-word" class="game-word">Word</div>
+
+      <div class="input-row">
+        <input
+          type="text"
+          id="answer-input"
+          class="answer-input"
+          placeholder="Type the opposite..."
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        >
+        <button id="btn-submit" class="btn-submit">Flip</button>
+      </div>
+
+      <button id="btn-skip" class="btn-skip">Skip →</button>
+
+      <div id="feedback" class="feedback"></div>
+    </div>
+
+  </div>
+
+  <!-- ═══ End Screen ═══ -->
+  <div id="end-screen" class="screen">
+    <div class="end-container">
+      <h2 class="end-title">Game Over</h2>
+
+      <div class="score-card">
+        <div class="big-score">
+          <span id="final-score">0</span><span class="total">/<span id="total-possible">0</span></span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div id="accuracy" class="stat-value">0%</div>
+            <div class="stat-label">Accuracy</div>
+          </div>
+          <div class="stat">
+            <div><span id="correct-count" class="stat-value">0</span><span class="total">/<span id="total-answered" class="stat-value" style="font-size:1rem;color:var(--text-dim)">0</span></span></div>
+            <div class="stat-label">Correct</div>
+          </div>
+        </div>
+
+        <div id="fun-rating" class="fun-rating"></div>
+      </div>
+
+      <div class="end-buttons">
+        <button id="btn-play-again" class="btn-end primary">Play Again</button>
+        <button id="btn-change-mode" class="btn-end secondary">Change Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
